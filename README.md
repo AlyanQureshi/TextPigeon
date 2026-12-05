@@ -37,7 +37,7 @@ Browser ──HTTPS──▶ Cloudflare ──Cloudflare Tunnel──▶ Raspber
 ```
 
 - **Two pods.** The frontend and backend run as two containers in one `web` pod and talk over `localhost`. PostgreSQL runs in its own pod with persistent storage.
-- **HTTPS only.** Cloudflare provides the TLS certificate and renews it automatically, and plain HTTP is blocked.
+- **HTTPS everywhere.** Cloudflare provides the TLS certificate and renews it automatically, and redirects any HTTP request to HTTPS.
 - **No open ports.** The Pi connects out to Cloudflare through a tunnel, so the home network has no ports open and the server's IP address isn't public.
 - **Small footprint.** The cluster is capped at 2 CPU cores and 2 GB of RAM, so it runs alongside other services on the Pi.
 

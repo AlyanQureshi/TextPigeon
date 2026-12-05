@@ -4,7 +4,7 @@ How this setup works:
 
 ```
 Visitor ──HTTPS──▶ Cloudflare edge ──encrypted tunnel (Pi dials OUT)──▶ cloudflared (Pi host)
-           (plain HTTP → 403)                                                  │
+           (HTTP → 301 to HTTPS)                                              │
                                                      http://192.168.49.2:30080 (only reachable from the Pi)
                                                                                ▼
                                    minikube (2 GB cap):  [pod 1: web = nginx + node]  ──▶  [pod 2: postgres]
@@ -292,8 +292,8 @@ On the **Public Hostname** step (newer dashboards call it **Published applicatio
 | Subdomain | *(leave blank)* |
 | Domain | `yourdomain.com` |
 | Path | *(blank)* |
-| Service type | `HTTP` |
-| URL | `192.168.49.2:30080` (your `minikube ip`) |
+| Service type | `HTTP` (if the form has this field) |
+| URL | `http://192.168.49.2:30080` (your `minikube ip`). Newer dashboards require the `http://` prefix. Use `http`, **not** `https`, because nginx only listens on plain HTTP and the tunnel already encrypts the connection |
 
 Save it, then add a second route with **Subdomain `www`** and everything else the same.
 
@@ -301,33 +301,29 @@ Cloudflare creates the DNS records automatically. They're **CNAME** records poin
 
 ---
 
-## Phase 10: Make the site HTTPS-only
+## Phase 10: Redirect HTTP to HTTPS
 
 All of this is in the Cloudflare dashboard for your domain.
 
-### 10.1 Certificate settings
+### 10.1 Certificate and redirect settings
 **SSL/TLS → Edge Certificates**:
 - **Universal SSL** should show **Active**. This is your certificate, and Cloudflare renews it automatically.
-- **Always Use HTTPS: Off.** If it's on, HTTP gets *redirected* to HTTPS. You want HTTP *blocked*, which the next rule does.
+- **Always Use HTTPS: On.** Every `http://` request gets a 301 redirect to the same `https://` address. The redirect happens at Cloudflare, so plain HTTP never reaches the Pi.
 - **Minimum TLS Version: TLS 1.2**
-- **HSTS:** optional but recommended. Enable it with max-age 6 months and include subdomains. Browsers that have visited once will then always use HTTPS. Only turn it on once HTTPS works.
+- **HSTS:** optional but recommended. Enable it with max-age 6 months and include subdomains. After one visit, browsers go straight to HTTPS without trying HTTP first. Only turn it on once HTTPS works.
 
-### 10.2 Block plain HTTP
-**Security → WAF → Custom rules** (newer dashboards: **Security → Security rules → Create rule → Custom rule**):
-- Rule name: `Block plain HTTP`
-- Click **Edit expression** and enter: `(not ssl)`
-- Action: **Block**
-- **Deploy**
+### 10.2 Make sure nothing blocks HTTP
+If you created a `Block plain HTTP` / `(not ssl)` rule earlier (**Security → WAF → Custom rules**, or **Security → Security rules**), delete it or switch it off. Otherwise HTTP may get a 403 instead of the redirect.
 
 ### 10.3 Test it (from any machine)
 ```bash
-curl -sI http://yourdomain.com  | head -1    # HTTP/1.1 403 Forbidden
-curl -sI https://yourdomain.com | head -1    # HTTP/2 200
-curl -sI https://www.yourdomain.com | head -1
+curl -sI http://yourdomain.com | grep -iE '^HTTP|^location'
+#   HTTP/1.1 301 Moved Permanently
+#   Location: https://yourdomain.com/
+curl -sI https://yourdomain.com     | head -1    # HTTP/2 200
+curl -sI https://www.yourdomain.com | head -1    # HTTP/2 200
 ```
-Then open `https://yourdomain.com` in a browser, sign up, and chat.
-
-If a browser shows "403" or "Sorry, you have been blocked" when you type the bare domain, that's your HTTP block working. Most modern browsers try HTTPS first, and with HSTS on they always will.
+Then open `http://yourdomain.com` in a browser. It should land on `https://yourdomain.com` with the padlock showing. Sign up and chat.
 
 ---
 

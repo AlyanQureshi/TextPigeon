@@ -1,5 +1,7 @@
 # TextPigeon
 
+**Live site: [textpigeon.ca](https://textpigeon.ca)**
+
 TextPigeon is a real-time chat app. You sign up, add friends, and talk with them in group channels or direct messages.
 
 It started as an internal messaging tool for a **dental clinic**, so staff could message each other without leaving the browser. It's now **open to the public**: anyone can create an account and start chatting.
@@ -15,6 +17,31 @@ The live site is **self-hosted on a Raspberry Pi 5**, running in a small Kuberne
 - **Channel admins:** grant or remove admin rights for channel members.
 - **Search:** find friends and channels quickly.
 - **Rich messages:** attachments, links, reactions and threads, provided by Stream.
+
+## Screenshots
+
+<!--
+  Save screenshots in docs/screenshots/ using the exact file names below (PNG).
+  Tip: hide personal info (real emails, verification codes, friends' names) before saving.
+-->
+
+### Email verification
+New users enter the 6-digit code sent to their email to finish signing up.
+
+<!-- Screenshot: the signup form after "Sign Up" is clicked, showing the "6-digit Code" field -->
+![Email verification screen](docs/screenshots/verification.png)
+
+### Home page
+Channels and direct messages on the left, the open conversation on the right.
+
+<!-- Screenshot: logged in, with a channel open and a few messages visible -->
+![Home page with an open channel](docs/screenshots/home.png)
+
+### Friends
+Send friend requests by username, accept or deny incoming requests, and manage your current friends.
+
+<!-- Screenshot: the Friends page, showing "Send a Friend Request", incoming requests and "Current Friends" -->
+![Add friends and current friends page](docs/screenshots/friends.png)
 
 ## Tech stack
 

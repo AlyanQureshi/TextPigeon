@@ -29,19 +29,22 @@ The live site is **self-hosted on a Raspberry Pi 5**, running in a small Kuberne
 New users enter the 6-digit code sent to their email to finish signing up.
 
 <!-- Screenshot: the signup form after "Sign Up" is clicked, showing the "6-digit Code" field -->
-![Email verification screen](docs/screenshots/verification.png)
+<img width="881" height="449" alt="image" src="https://github.com/user-attachments/assets/a889a318-778b-4a1e-9d36-12468f119e45" />
+
 
 ### Home page
 Channels and direct messages on the left, the open conversation on the right.
 
 <!-- Screenshot: logged in, with a channel open and a few messages visible -->
-![Home page with an open channel](docs/screenshots/home.png)
+<img width="770" height="450" alt="image" src="https://github.com/user-attachments/assets/2390c4e6-6adb-4f16-9713-5ecd5c739b0e" />
+
 
 ### Friends
 Send friend requests by username, accept or deny incoming requests, and manage your current friends.
 
 <!-- Screenshot: the Friends page, showing "Send a Friend Request", incoming requests and "Current Friends" -->
-![Add friends and current friends page](docs/screenshots/friends.png)
+<img width="770" height="450" alt="image" src="https://github.com/user-attachments/assets/63360e98-6756-4cd9-9d42-bc597830dbdf" />
+
 
 ## Tech stack
 

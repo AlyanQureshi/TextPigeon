@@ -1,0 +1,29 @@
+# Non-secret settings shared by the backend and Postgres.
+# Secrets (passwords, Stream keys) are created with `kubectl create secret` - see deploy steps.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: textpigeon-config
+  namespace: textpigeon
+data:
+  PORT: "5000"
+  DB_HOST: "postgres"   # the Postgres Service name below
+  DB_PORT: "5432"
+  DB_NAME: "textpigeon"
+  DB_USER: "textpigeon"
+---
+# Runs once, the first time Postgres starts with an empty volume.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: textpigeon
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS pigeons (
+        id                  SERIAL PRIMARY KEY,
+        username            VARCHAR(255) UNIQUE NOT NULL,
+        email               VARCHAR(255) UNIQUE NOT NULL,
+        friend_ids          TEXT,
+        incoming_friend_ids TEXT
+    );
